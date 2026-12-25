@@ -50,3 +50,6 @@ jobs:
 
       - name: Build production application
         run: mise run build
+
+      - name: Check Cloudflare static export and deployment
+        run: mise exec -- bun run check:cloudflare
