@@ -12,13 +12,13 @@ const links = [
 	},
 	{
 		id: "twitter",
-		href: "https://twitter.com/ForHobbiesBY",
+		href: "https://twitter.com/_tkymhrt",
 		src: "/icons/X_icon.svg",
 		text: "X",
 	},
 	{
 		id: "instagram",
-		href: "https://www.instagram.com/mikan_taka.h/",
+		href: "https://www.instagram.com/tkymhrt/",
 		src: "/icons/Instagram_icon.svg",
 		text: "Instagram",
 	},
@@ -28,14 +28,9 @@ export default function Contact() {
 	return (
 		<PortfolioSection id="Contact">
 			<div className="grid gap-10 border-t border-line pt-10 lg:grid-cols-[1fr_1fr] lg:gap-20 lg:pt-14">
-				<div>
-					<h2 id="Contact-heading" className="section-heading">
-						Contact
-					</h2>
-					<p className="mt-5 max-w-[35ch] text-base leading-8 text-muted">
-						制作物のコードや活動は、こちらからご覧いただけます。
-					</p>
-				</div>
+				<h2 id="Contact-heading" className="section-heading">
+					Contact
+				</h2>
 				<ul>
 					{links.map((link) => (
 						<li key={link.id} className="border-b border-line">

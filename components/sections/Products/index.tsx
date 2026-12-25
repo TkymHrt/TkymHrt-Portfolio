@@ -25,7 +25,7 @@ const products: Product[] = [
 		title: "nutfes-bingo",
 		image: bingoScreenshot,
 		preview: "mobile",
-		description: "技大祭のフィナーレを飾る、ビンゴ大会専用のアプリ。",
+		description: "技大祭のビンゴ大会で使うアプリ。",
 		technology: "React / Vite / Cloudflare Workers / Durable Objects / R2",
 		deployUrl: "https://bingo.nutfes.net/",
 		githubUrl: "https://github.com/NUTFes/nutfes-Bingo",
@@ -36,7 +36,7 @@ const products: Product[] = [
 		image: finansuScreenshot,
 		preview: "desktop",
 		imageAlt: "FinanSuのログイン画面",
-		description: "技大祭の財務情報を管理する、NUTFes / NUTMEGのWebアプリ。",
+		description: "技大祭の財務情報を管理するWebアプリ。",
 		technology: "Next.js / Go (Echo) / MySQL",
 		deployUrl: "https://finansu.nutfes.net/",
 		githubUrl: "https://github.com/NUTFes/FinanSu",
@@ -45,7 +45,7 @@ const products: Product[] = [
 		id: "giving-campaign-autofill",
 		title: "Giving Campaign Autofill App",
 		image: "/products/giving_campaign_autofill_app.webp",
-		description: "Giving Campaignの投票フォームへの入力を自動化するアプリ。",
+		description: "Giving Campaignの投票フォームに自動で入力するアプリ。",
 		technology: "Flutter",
 		deployUrl: "",
 		githubUrl: "https://github.com/TkymHrt/giving_campaign_autofill_app",
@@ -54,7 +54,7 @@ const products: Product[] = [
 		id: "wake-on-lan",
 		title: "Wake on LAN App",
 		image: "/products/wake_on_lan_app.webp",
-		description: "ブラウザからWake on LANを実行し、ネットワーク内のデバイスをリモートで起動するアプリ。",
+		description: "ブラウザからWake on LANでネットワーク内の端末を起動するアプリ。",
 		technology: "Next.js / Go",
 		deployUrl: "",
 		githubUrl: "https://github.com/TkymHrt/wake-on-lan-app",
@@ -63,7 +63,7 @@ const products: Product[] = [
 		id: "communication-ai",
 		title: "Communication AI",
 		image: "/products/communication_ai.webp",
-		description: "生成AIと音声で会話できるWebアプリ。誰でも使いやすい、ユニバーサルなデザインを目指しました。",
+		description: "生成AIと音声で会話できるWebアプリ。",
 		technology: "Next.js / Tailwind CSS",
 		deployUrl: "",
 		githubUrl: "https://github.com/takumi0616/communication-ai",
@@ -72,7 +72,7 @@ const products: Product[] = [
 		id: "prompt-lab",
 		title: "Prompt Lab",
 		image: "/products/prompt_lab.webp",
-		description: "パラメータを変えながら生成AIの出力を確認し、プロンプトの質を高めるための指標を提供するWebアプリ。",
+		description: "生成AIのパラメータを変えて、出力とプロンプトの評価指標を確認できるWebアプリ。",
 		technology: "Next.js",
 		deployUrl: "https://ai-prompt-lab.vercel.app/",
 		githubUrl: "https://github.com/takumi0616/prompt-lab",
@@ -81,8 +81,7 @@ const products: Product[] = [
 		id: "lets-pics",
 		title: "Let's Pics",
 		image: "/products/let's_pics.webp",
-		description:
-			"届いたお題に沿って写真を撮り、高いスコアを目指すゲーム型英語学習アプリ。現実の体験と英語学習をつなぎます。",
+		description: "英語のお題に合う写真を撮って高得点を目指す学習ゲーム。",
 		technology: "",
 		deployUrl: "https://jphacks.nosse.net/",
 		githubUrl: "https://github.com/jphacks/kz_2404",
@@ -129,12 +128,9 @@ function ProductPreview({ product }: { product: Product }) {
 export default function Products() {
 	return (
 		<PortfolioSection id="Products">
-			<div className="mb-10 flex flex-col gap-4 sm:mb-12 sm:flex-row sm:items-end sm:justify-between">
-				<h2 id="Products-heading" className="section-heading">
-					Projects
-				</h2>
-				<p className="section-intro">Webとモバイルでつくったもの。</p>
-			</div>
+			<h2 id="Products-heading" className="section-heading mb-10 sm:mb-12">
+				Projects
+			</h2>
 			<div className="grid gap-x-8 gap-y-14 md:grid-cols-2 lg:gap-x-12 lg:gap-y-20">
 				{products.map((product) => (
 					<article key={product.id} className="flex min-w-0 flex-col items-start">
