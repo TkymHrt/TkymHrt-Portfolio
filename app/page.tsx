@@ -1,17 +1,20 @@
-"use client";
-
+import ScrollProgressIndicator from "@/components/common/ScrollProgressIndicator";
+import { Footer, Header, HeroHeader } from "@/components/layout";
 import { About, Contact, Products, Works } from "@/components/sections";
-import UserLayout from "./layout/UserLayout";
 
 export default function MainPage() {
 	return (
-		<UserLayout>
-			<main className="flex flex-col items-center space-y-7 pb-96">
+		<>
+			<Header />
+			<HeroHeader />
+			<main id="main-content" tabIndex={-1} className="border-t border-line">
 				<About />
-				<Works />
 				<Products />
+				<Works />
 				<Contact />
 			</main>
-		</UserLayout>
+			<Footer />
+			<ScrollProgressIndicator />
+		</>
 	);
 }
