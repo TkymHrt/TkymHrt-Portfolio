@@ -1,9 +1,8 @@
-module.exports = {
+export default {
 	ci: {
 		collect: {
-			url: ["http://localhost:3000/"],
-			startServerCommand: "bun run start",
-			startServerReadyPattern: "Ready",
+			staticDistDir: "./dist",
+			url: ["/"],
 			numberOfRuns: 3,
 		},
 		upload: {

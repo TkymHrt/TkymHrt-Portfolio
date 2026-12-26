@@ -1,5 +1,3 @@
-import Image from "next/image";
-
 import ArrowIcon from "@/components/common/ArrowIcon";
 import PortfolioSection from "@/components/common/PortfolioSection";
 
@@ -39,7 +37,7 @@ export default function Contact() {
 								className="flex min-h-18 items-center justify-between gap-4 py-5 text-ink transition-colors hover:text-plum"
 							>
 								<span className="flex items-center gap-4">
-									<Image width={28} height={28} src={link.src} alt="" />
+									<img loading="lazy" decoding="async" width={28} height={28} src={link.src} alt="" />
 									<span className="text-lg font-medium">{link.text}</span>
 								</span>
 								<ArrowIcon />

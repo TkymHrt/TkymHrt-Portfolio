@@ -1,4 +1,13 @@
-@import "tailwindcss";
+@import "@fontsource-variable/noto-sans-jp";
+@import "@fontsource-variable/space-grotesk";
+@import "tailwindcss" source(none);
+@source "./";
+@source "../index.html";
+
+:root {
+	--font-noto-sans-jp: "Noto Sans JP Variable";
+	--font-space-grotesk: "Space Grotesk Variable";
+}
 
 @theme inline {
 	--font-noto: var(--font-noto-sans-jp), sans-serif;

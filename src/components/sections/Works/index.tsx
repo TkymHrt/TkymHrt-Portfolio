@@ -15,8 +15,8 @@ const milestones = [
 		id: "jspe-award-2026",
 		date: "2026年9月15日",
 		dateTime: "2026-09-15",
-		title: "企業賞【株式会社東京精密】",
-		detail: "2026年度精密工学会秋季大会学術講演会",
+		title: "2026年度精密工学会秋季大会学術講演会",
+		detail: "企業賞【株式会社東京精密】受賞",
 		research: {
 			title: "低解像度ステレオ画像に対する超解像が左右整合性および視差・深度推定に与える影響",
 			articleUrl: "https://mcweb.nagaokaut.ac.jp/j/archives/9754",

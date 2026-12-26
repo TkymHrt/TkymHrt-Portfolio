@@ -1,16 +1,12 @@
-import Image, { type StaticImageData } from "next/image";
-
 import ArrowIcon from "@/components/common/ArrowIcon";
 import PortfolioSection from "@/components/common/PortfolioSection";
-import finansuScreenshot from "@/public/products/finansu.jpg";
-import bingoScreenshot from "@/public/products/nutfes_bingo.jpg";
 
 type Preview = "desktop" | "mobile";
 
 type Product = {
 	id: string;
 	title: string;
-	image: string | StaticImageData;
+	image: string;
 	imageAlt?: string;
 	preview?: Preview;
 	description: string;
@@ -23,7 +19,7 @@ const products: Product[] = [
 	{
 		id: "nutfes-bingo",
 		title: "nutfes-bingo",
-		image: bingoScreenshot,
+		image: "/products/nutfes_bingo.jpg",
 		preview: "mobile",
 		description: "技大祭のビンゴ大会で使うアプリ。",
 		technology: "React / Vite / Cloudflare Workers / Durable Objects / R2",
@@ -33,7 +29,7 @@ const products: Product[] = [
 	{
 		id: "finansu",
 		title: "FinanSu",
-		image: finansuScreenshot,
+		image: "/products/finansu.jpg",
 		preview: "desktop",
 		imageAlt: "FinanSuのログイン画面",
 		description: "技大祭の財務情報を管理するWebアプリ。",
@@ -94,12 +90,12 @@ function ProductPreview({ product }: { product: Product }) {
 	if (!product.preview) {
 		return (
 			<div className="relative mb-6 aspect-[16/10] w-full overflow-hidden rounded-xl bg-lavender">
-				<Image
+				<img
+					loading="lazy"
+					decoding="async"
 					src={product.image}
 					alt={alt}
-					fill
-					sizes="(min-width: 1280px) 568px, (min-width: 768px) 46vw, 100vw"
-					className="object-contain p-5 sm:p-8"
+					className="absolute inset-0 h-full w-full object-contain p-5 sm:p-8"
 				/>
 			</div>
 		);
@@ -114,10 +110,13 @@ function ProductPreview({ product }: { product: Product }) {
 						: "w-full overflow-hidden rounded-xl border border-line"
 				}
 			>
-				<Image
+				<img
+					loading="lazy"
+					decoding="async"
 					src={product.image}
 					alt={alt}
-					sizes={product.preview === "mobile" ? "144px" : "(min-width: 1280px) 504px, (min-width: 768px) 42vw, 90vw"}
+					width={product.preview === "mobile" ? 402 : 1265}
+					height={product.preview === "mobile" ? 874 : 712}
 					className="h-auto w-full"
 				/>
 			</div>

@@ -1,16 +1,11 @@
 pre-commit:
-  parallel: true
   commands:
-    format:
-      run: mise run format:check
-    lint:
-      run: mise run lint
+    check:
+      run: vp check --deny-warnings
 
 pre-push:
   commands:
-    typecheck:
-      run: mise run typecheck
     knip:
-      run: mise run knip
+      run: vp run knip
     doctor:
-      run: mise run doctor
+      run: vp run doctor

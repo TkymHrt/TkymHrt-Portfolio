@@ -15,9 +15,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  CI: "true"
   LEFTHOOK: "0"
-  NEXT_TELEMETRY_DISABLED: "1"
 
 jobs:
   check:
@@ -29,27 +27,32 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          fetch-depth: 0
           persist-credentials: false
 
-      - name: Set up pinned tools
-        uses: jdx/mise-action@c722c743dbd892aaee8cd40b27c07c71f159aa28 # v5.7.0
+      - name: Set up Vite+, Node.js and Bun
+        uses: voidzero-dev/setup-vp@f73b5bad028718b08aaee25279c97aecd73644b3 # v1.23.2
         with:
-          version: 2026.10.0
+          node-version-file: .node-version
+          cache: true
+          run-install: false
 
-      - name: Cache Bun downloads
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: ~/.bun/install/cache
-          key: ${{ runner.os }}-${{ runner.arch }}-bun-${{ hashFiles('mise.toml', 'bun.lock') }}
+      - run: vp install --frozen-lockfile
 
-      - name: Install locked dependencies
-        run: mise run install
+      - name: Check code, build static HTML, test in Chrome and validate Cloudflare assets
+        run: vp run ci
 
-      - name: Run quality checks
-        run: mise run check
+      - name: Run Lighthouse on the tested build
+        if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/develop'
+        run: vp run lhci
 
-      - name: Build production application
-        run: mise run build
-
-      - name: Check Cloudflare static export and deployment
-        run: mise exec -- bun run check:cloudflare
+      - name: Upload Lighthouse reports
+        if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/develop'
+        env:
+          LHCI_TOKEN: ${{ secrets.LHCI_TOKEN }}
+        run: |
+          if [ -z "$LHCI_TOKEN" ]; then
+            echo "Lighthouse upload skipped because LHCI_TOKEN is not configured."
+            exit 0
+          fi
+          vp run lhci:upload

@@ -6,6 +6,12 @@
 		"source.fixAll.oxc": "explicit"
 	},
 	"editor.formatOnSave": true,
+	"editor.formatOnSaveMode": "file",
+	"oxc.disableNestedConfig": true,
+	"oxc.fmt.disableNestedConfig": true,
+	"[javascript][javascriptreact][typescript][typescriptreact]": {
+		"editor.defaultFormatter": "oxc.oxc-vscode"
+	},
 	"editor.defaultFormatter": "oxc.oxc-vscode",
 	"svg.preview.background": "editor"
 }
