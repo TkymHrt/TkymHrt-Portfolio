@@ -35,13 +35,13 @@ Lint と整形は [vite.config.ts](vite.config.ts) に集約しています。�
 
 開発中は React の高速更新を使い、ビルド時は [entry-server.tsx](src/entry-server.tsx) から HTML を生成します。配信するのは `dist/` のみです。`.ssg/` はビルド用の中間ファイルです。Vercel Analytics は `VERCEL=1` でビルドした場合のみ有効になります。
 
-- Vercel と Netlify ではフレームワークを Vite、ビルドを `bun run build`、出力先を `dist` に設定します。
+- Vercel は [vercel.json](vercel.json) で Vite、ビルドコマンド、出力先を指定しています。Netlify ではビルドを `bun run build`、出力先を `dist` に設定します。
 - Cloudflare Workers Builds ではビルドを `vp run build`、デプロイを `bunx cf deploy dist` に設定します。[cloudflare.config.ts](cloudflare.config.ts) に Worker 名と 404 の処理を定義しています。ローカルでは `vp run check:cloudflare` で公開せずに検査できます。
 
 ## CI
 
 [GitHub Actions](.github/workflows/main.yml) は main・develop 向けの PR と push、手動実行で `vp run ci` を実行します。[ブラウザテスト](tests/ssg.test.mjs) は幅 390 px と 1,440 px で JavaScript 有効・無効の表示、画像、リンク、スクロール進捗を確認します。Chrome が標準の場所にない場合は実行ファイルのパスを `CHROME_PATH` に指定してください。
 
-main・develop では同じビルドを Lighthouse で計測し、`LHCI_TOKEN` が設定されている場合のみ既存の Lighthouse CI サーバーへ送信します。サイトの公開は CI では行いません。
+main・develop では同じビルドを Lighthouse で計測し、HTML と JSON のレポートを GitHub Actions の `lighthouse` 成果物に 14 日間保存します。計測・保存の失敗は CI エラーになります。`LHCI_TOKEN` が設定されている場合は外部の Lighthouse CI サーバーにも送信し、送信に失敗した場合は警告を表示します。サイトの公開は CI では行いません。
 
 [React SSG への移行時に比較した測定結果](docs/migration.md)

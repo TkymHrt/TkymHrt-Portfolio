@@ -46,7 +46,19 @@ jobs:
         if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/develop'
         run: vp run lhci
 
-      - name: Upload Lighthouse reports
+      - name: Save Lighthouse reports in GitHub Actions
+        if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/develop'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: lighthouse
+          path: |
+            .lighthouseci/lhr-*.html
+            .lighthouseci/lhr-*.json
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Publish reports to the external Lighthouse CI server
         if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/develop'
         env:
           LHCI_TOKEN: ${{ secrets.LHCI_TOKEN }}
@@ -55,4 +67,6 @@ jobs:
             echo "Lighthouse upload skipped because LHCI_TOKEN is not configured."
             exit 0
           fi
-          vp run lhci:upload
+          if ! vp run lhci:upload; then
+            echo "::warning::Lighthouse CI upload failed. Download the lighthouse artifact from this run."
+          fi
